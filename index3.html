@@ -1,0 +1,203 @@
+Here is the transcription of the handwritten lecture notes.
+
+Page 1: Introduction & Definitions
+
+[cite_start]
+Math 5251: Kraft & McMillan Inequalities
+[cite_start]
+Question: Can we arbitrarily specify the word lengths $l_1, l_2, \dots, l_m$ for a code $\mathcal{C} = \{w_1, \dots, w_m\}$ on an alphabet $\Sigma$ of size $n$?
+Definitions:
+[cite_start]
+$\Sigma$ is called an $n$-ary alphabet.
+e.g. $\Sigma = \{0, 1\}$ is binary ($2$-ary).
+[cite_start]
+$\Sigma = \{0, 1, 2\}$ is ternary ($3$-ary).
+Example:
+
+[cite_start]
+$\mathcal{C} = \{0, 1, 20, 21, 22\}$ on $\Sigma = \{0, 1, 2\}$. [cite_start]This code has word lengths $(l_1, l_2, l_3, l_4, l_5) = (1, 1, 2, 2, 2)$. [cite_start]Here $m=5$ (number of codewords) and $n=3$ (alphabet size).
+Answer: Certainly not arbitrarily.
+e.g. If $\Sigma = \{0, 1\}$ ($n=2$), then lengths $(l_1, l_2, l_3, l_4, l_5) = (2, 2, 2, 2, 2)$ is impossible since $\{0, 1\}^2$ has only 4 words of length 2: $00, 01, 10, 11$. [cite_start]We cannot pick 5 unique codewords of length 2.
+
+Page 2: The Inequalities
+
+If we further insist on the code being uniquely decipherable (u.d.), it imposes a constraint on $(l_1, \dots, l_m)$. [cite_start]Interestingly, it is the same constraint for codes that are prefix codes.
+[cite_start]
+Theorem: Let $\Sigma$ be an alphabet with $n$ letters, and $(l_1, \dots, l_m)$ be positive integers.
+[cite_start]
+(a) Kraft: If $\sum_{i=1}^m \frac{1}{n^{l_i}} = \frac{1}{n^{l_1}} + \dots + \frac{1}{n^{l_m}} \le 1$, then there exists a prefix code $\mathcal{C}$ on $\Sigma$ with those lengths (also called instantaneous).
+[cite_start]
+(b) McMillan: If there exists a uniquely decipherable code $\mathcal{C}$ on $\Sigma$ with those lengths, then $\sum_{i=1}^m \frac{1}{n^{l_i}} \le 1$.
+Note: It is the SAME inequality for both! So one concludes:
+Lengths of u.d. codes are subject to the Kraft-McMillan inequality.
+Lengths of prefix codes are subject to the Kraft-McMillan inequality.
+Relationship:
+
+
+$$\{ \text{lengths of prefix codes} \} \subseteq \{ \text{lengths of u.d. codes} \} \subseteq \{ (l_1 \dots l_m) \text{ with } \sum \frac{1}{n^{l_i}} \le 1 \}$$
+
+(The theorem implies these sets are actually equivalent regarding the existence of lengths)[cite_start].
+
+Page 3: Examples & Algorithm Strategy
+
+Examples: If $n = |\Sigma| = 3$, say $\Sigma = \{0, 1, 2\}$.
+Is there any u.d. code $\mathcal{C}$ with word lengths $(1, 1, 2, 2, 2, 3)$?
+Check sum:
+
+$$\frac{1}{3^1} + \frac{1}{3^1} + \frac{1}{3^2} + \frac{1}{3^2} + \frac{1}{3^2} + \frac{1}{3^3} = \frac{9+9+3+3+3+1}{27} = \frac{28}{27} > 1$$
+[cite_start]
+No, because the sum $> 1$.
+On the other hand, there does exist a prefix code $\mathcal{C}$ with lengths $(1, 2, 2, 2, 2, 3, 3)$ because:
+
+[cite_start]
+$$\frac{1}{3^1} + \frac{4}{3^2} + \frac{2}{3^3} = \frac{9 + 12 + 2}{27} = \frac{23}{27} \le 1$$
+
+
+Proof of Kraft (via Algorithm):
+We assume $(l_1, \dots, l_m)$ has $t_i$ occurrences of length $i$. The inequality assumes:
+
+
+$$\sum_{i=1}^m \frac{1}{n^{l_i}} = \frac{t_1}{n^1} + \frac{t_2}{n^2} + \frac{t_3}{n^3} + \dots \le 1$$
+[cite_start]Strategy: We try to pick the shorter words first.
+
+Page 4: Detailed Example of Construction
+
+Example: Lengths $(1, 2, 2, 2, 2, 3, 3)$ with $n=3$.
+[cite_start]Counts: $t_1 = 1, t_2 = 4, t_3 = 2$. [cite_start]Inequality check: $\frac{1}{3} + \frac{4}{9} + \frac{2}{27} \le 1$.
+Step 1: Length 1
+Constraint: $\frac{t_1}{3^1} \le 1 \implies t_1 \le 3$.
+We pick $t_1=1$ word of length 1.
+Choices: $\{0, 1, 2\}$. Pick 0. (Leaving 1, 2 available)[cite_start].
+Step 2: Length 2
+Words starting with 0 are now forbidden (bad prefixes).
+Constraint: $\frac{t_1}{3^1} + \frac{t_2}{3^2} \le 1 \implies 3t_1 + t_2 \le 3^2 \implies t_2 \le 9 - 3t_1$.
+Here $t_2 \le 9 - 3(1) = 6$. We need to pick 4.
+Available prefixes from length 1: 1 and 2.
+Possible words:
+From prefix 1: 10, 11, 12
+From prefix 2: 20, 21, 22
+[cite_start]Pick 4: 10, 11, 12, 20.
+Step 3: Length 3
+Words starting with 0, 10, 11, 12, 20 are bad prefixes.
+Constraint: $t_3 \le 3^3 - (3^2 t_1 + 3^1 t_2)$.
+$t_3 \le 27 - (9(1) + 3(4)) = 27 - 21 = 6$. We need to pick 2.
+Available space comes from unused length 2 nodes: 21 and 22.
+Possible words: 210, 211, 212, 220, 221, 222.
+[cite_start]Pick 2: 210, 211.
+Resulting Code: $\{0, 10, 11, 12, 20, 210, 211\}$.
+
+Page 5: Proof of Kraft's Inequality
+
+Proof:
+[cite_start]If $(l_1, \dots, l_m)$ has $t_i$ occurrences of $i$ and $\sum \frac{t_i}{n^i} \le 1$, we show how to pick a prefix code with those lengths.
+Inductive Step:
+[cite_start]Assuming one has already picked the words of length $\le i-1$, we show there remain $\ge t_i$ words of length $i$ that avoid the previous words as prefixes.
+Counting "Bad" Words:
+Previously picked words consume valid prefixes for length $i$:
+$t_{i-1}$ words of length $i-1$ create $n \cdot t_{i-1}$ bad prefixes of length $i$.
+$t_{i-2}$ words of length $i-2$ create $n^2 \cdot t_{i-2}$ bad prefixes of length $i$.
+...
+[cite_start]
+$t_1$ words of length $1$ create $n^{i-1} \cdot t_1$ bad prefixes of length $i$.
+[cite_start]Total words of length $i$ available in alphabet $\Sigma$ is $n^i$.
+
+Page 6: Proof of Kraft's (Continued)
+
+The number of available words of length $i$ is:
+
+
+$$n^i - (n^{i-1}t_1 + n^{i-2}t_2 + \dots + n^1 t_{i-1})$$
+[cite_start]We can choose $t_i$ from these if the quantity above is $\ge t_i$.
+We know:
+
+
+$$\frac{t_1}{n^1} + \frac{t_2}{n^2} + \dots + \frac{t_{i-1}}{n^{i-1}} + \frac{t_i}{n^i} \le 1$$
+
+Multiply by $n^i$:
+
+
+$$n^{i-1}t_1 + n^{i-2}t_2 + \dots + n t_{i-1} + t_i \le n^i$$
+
+Rearranging:
+
+
+$$t_i \le n^i - (n^{i-1}t_1 + \dots + n t_{i-1})$$
+
+Thus, there is enough space to pick $t_i$ words. [cite_start]Q.E.D.
+
+Page 7: Proof of McMillan Inequality
+
+Statement:
+Assume $\mathcal{C}$ is a uniquely decipherable $n$-ary code having $t_i$ codewords of length $i$ for $i=1, \dots, l$.
+[cite_start]We want to show $A = \sum_{i=1}^l \frac{t_i}{n^i} \le 1$.
+Idea:
+Instead of looking at $A$, we look at $A^p$ for an arbitrary integer $p$.
+
+
+$$A^p = \left( \sum_{i=1}^l \frac{t_i}{n^i} \right)^p = \sum_{s=p}^{pl} \frac{c_s}{n^s}$$
+
+for some coefficients $c_s$. [cite_start]We will show $c_s \le n^s$.
+If $c_s \le n^s$, then:
+
+
+$$A^p = \sum \frac{c_s}{n^s} \le \sum_{s=p}^{pl} 1 = pl - p + 1 \approx pl$$
+
+Take $p$-th root:
+
+
+$$A \le (pl)^{1/p}$$
+
+As $p \to \infty$, $\lim_{p \to \infty} (pl)^{1/p} = 1$.
+[cite_start]Since $A \le 1$ for all $p$, $A \le 1$.
+Calculus Interlude:
+
+[cite_start]
+$\lim_{p \to \infty} (pl)^{1/p} = \lim e^{\frac{\ln(pl)}{p}} = e^{\lim \frac{\ln p + \ln l}{p}} = e^0 = 1$.
+
+Page 8: Interpreting Coefficients
+
+We need to show $c_s \le n^s$ in the expansion $A^p = \sum \frac{c_s}{n^s}$.
+Interpretation:
+
+[cite_start]
+$c_s$ counts the number of messages $(w_1, w_2, \dots, w_p)$ consisting of $p$ codewords from $\mathcal{C}$ with a total length of $s$ letters.
+Since there are $n^s$ total strings in $\Sigma^*$ with $s$ letters, and $\mathcal{C}$ is uniquely decipherable, each string comes from at most one message.
+[cite_start]Therefore, $c_s \le n^s$.
+Active Learning:
+Code $\mathcal{C} = \{0, 1, 20, 21, 22\}$. [cite_start]$t_1=2$ (lengths 1), $t_2=3$ (lengths 2).
+(a) How many messages $(w_1, w_2)$ with 2 source words end up encoding to strings that are:
+2 letters long? (e.g., $0|1$ or $1|0$ or $1|1$? Notes list $0|0, 0|1, 1|0, 1|1$).
+3 letters long? (e.g., $0|20$, $21|1$).
+4 letters long?
+[cite_start]
+(b) [cite_start]How would those answers change if $t_1=10, t_2=1000$?
+
+Page 9: Example of Expansion
+
+Example:
+$\mathcal{C} = \{0, 1, 20, 21, 22\}$. $t_1=2, t_2=3$.
+Calculate $A^2 = (\frac{2}{3} + \frac{3}{3^2})^2$:
+
+
+$$= \frac{t_1 t_1}{3^2} + \frac{(t_1 t_2 + t_2 t_1)}{3^3} + \frac{t_2 t_2}{3^4}$$
+
+$$= \frac{4}{9} + \frac{6+6}{27} + \frac{9}{81}$$
+
+Breakdown of $c_s$ (counts):
+Length 2 ($c_2 = 4$): 00, 01, 10, 11. (2 source words of length 1).
+Length 3 ($c_3 = 12$):
+Length 1 then 2: 0|20, 0|21, 0|22, 1|20, 1|21, 1|22 (6 items).
+Length 2 then 1: 20|0, 21|0, 22|0, 20|1, 21|1, 22|1 (6 items).
+Length 4 ($c_4 = 9$): 20|20, 20|21, ... 22|22 (3x3 items).
+[cite_start]
+
+Page 10: Recap
+
+Summary of Implications:
+There exists a u.d. $n$-ary code with lengths $(l_1, \dots, l_m)$.
+$\downarrow$ (McMillan)
+$\sum_{i=1}^m \frac{1}{n^{l_i}} \le 1$
+$\downarrow$ (Kraft construction)
+There exists a prefix $n$-ary code with lengths $(l_1, \dots, l_m)$.
+[cite_start]
+Conclusion: All statements are equivalent regarding the existence of the lengths.

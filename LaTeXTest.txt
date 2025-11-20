@@ -1,0 +1,227 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Notes for My Paper</title>
+    <style>
+        body {
+            font-family: "Times New Roman", Times, serif;
+            max-width: 800px;
+            margin: 40px auto;
+            line-height: 1.6;
+            padding: 20px;
+            color: #333;
+        }
+
+        h1 {
+            font-size: 1.5em;
+            font-weight: bold;
+            margin-bottom: 1em;
+        }
+
+        h2 {
+            font-size: 1.2em;
+            font-weight: bold;
+            margin-top: 2em;
+        }
+
+        /* Styling for Linguistic Examples (enumsentence) */
+        .example-container {
+            display: flex;
+            margin-bottom: 20px;
+            align-items: baseline;
+        }
+
+        .example-number {
+            margin-right: 10px;
+            font-weight: normal;
+        }
+
+        .example-content {
+            flex-grow: 1;
+        }
+
+        /* Glossing Styles (shortex) */
+        .gloss-box {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 10px; /* Space between words */
+            margin-bottom: 5px;
+        }
+
+        .gloss-unit {
+            display: flex;
+            flex-direction: column;
+        }
+
+        .gloss-source {
+            font-style: italic;
+        }
+
+        .gloss-meta {
+            font-variant: small-caps; /* For \sc */
+        }
+
+        .translation {
+            margin-top: 5px;
+        }
+
+        /* Helper classes for formatting */
+        .sc { font-variant: small-caps; }
+        .bf { font-weight: bold; }
+        .sub { vertical-align: sub; font-size: 0.8em; }
+
+        /* CSS Syntax Tree Implementation */
+        .tree ul {
+            padding-top: 20px; position: relative;
+            transition: all 0.5s;
+            display: flex;
+            justify-content: center;
+            padding-left: 0;
+        }
+
+        .tree li {
+            float: left; text-align: center;
+            list-style-type: none;
+            position: relative;
+            padding: 20px 5px 0 5px;
+            transition: all 0.5s;
+        }
+
+        /* Drawing the lines */
+        .tree li::before, .tree li::after {
+            content: '';
+            position: absolute; top: 0; right: 50%;
+            border-top: 1px solid #ccc;
+            width: 50%; height: 20px;
+        }
+        .tree li::after {
+            right: auto; left: 50%;
+            border-left: 1px solid #ccc;
+        }
+
+        /* Remove connectors from root */
+        .tree li:only-child::after, .tree li:only-child::before {
+            display: none;
+        }
+        .tree li:only-child { padding-top: 0;}
+
+        /* Remove space from top of single children */
+        .tree li:first-child::before, .tree li:last-child::after {
+            border: 0 none;
+        }
+        .tree li:last-child::before{
+            border-right: 1px solid #ccc;
+            border-radius: 0 5px 0 0;
+        }
+        .tree li:first-child::after{
+            border-radius: 5px 0 0 0;
+        }
+
+        /* The node styling */
+        .tree div.node {
+            border: 1px solid #ccc;
+            padding: 5px 10px;
+            text-decoration: none;
+            color: #666;
+            font-family: arial, verdana, tahoma;
+            font-size: 14px;
+            display: inline-block;
+            border-radius: 5px;
+            background: white;
+        }
+    </style>
+</head>
+<body>
+
+    <h1>Notes for My Paper</h1>
+
+    <p>Don't forget to include examples of topicalization.<br>
+    They look like this:</p>
+
+    <div class="example-container">
+        <div class="example-number">(1)</div>
+        <div class="example-content">
+            <div style="font-size: 0.9em; margin-bottom: 5px;">Topicalization from sentential subject:</div>
+            
+            <div class="gloss-box">
+                <div class="gloss-unit">
+                    <span class="gloss-source">a John<span class="sub">i</span></span>
+                    <span>&nbsp;</span> </div>
+                <div class="gloss-unit">
+                    <span class="gloss-source">[a</span>
+                    <span><span class="bf">R-</span>clear</span>
+                </div>
+                <div class="gloss-unit">
+                    <span class="gloss-source">kltukl</span>
+                    <span class="sc">comp</span>
+                </div>
+                <div class="gloss-unit">
+                    <span class="gloss-source">[el</span>
+                    <span><span class="bf">IR</span>.<span class="sc">3s</span>-love</span>
+                </div>
+                <div class="gloss-unit">
+                    <span class="gloss-source"><span class="bf">l-</span>oltoir</span>
+                    <span>P</span>
+                </div>
+                <div class="gloss-unit">
+                    <span class="gloss-source">er</span>
+                    <span>him</span>
+                </div>
+                <div class="gloss-unit">
+                    <span class="gloss-source">ngii<span class="sub">i</span></span>
+                    <span>&nbsp;</span>
+                </div>
+                <div class="gloss-unit">
+                    <span class="gloss-source">a Mary]]</span>
+                </div>
+            </div>
+
+            <div class="translation">
+                "John, (it's) clear that Mary loves (him)."
+            </div>
+        </div>
+    </div>
+
+    <h2>How to handle topicalization</h2>
+
+    <p>I'll just assume a tree structure like (1).</p>
+
+    <div class="example-container">
+        <div class="example-number">(2)</div>
+        <div class="example-content">
+            <div style="font-size: 0.9em; margin-bottom: 10px;">Structure of A' Projections:</div>
+            
+            <div class="tree">
+                <ul>
+                    <li>
+                        <div class="node">CP</div>
+                        <ul>
+                            <li>
+                                <div class="node">Spec</div>
+                            </li>
+                            <li>
+                                <div class="node">C'</div>
+                                <ul>
+                                    <li>
+                                        <div class="node">C</div>
+                                    </li>
+                                    <li>
+                                        <div class="node">SAgrP</div>
+                                    </li>
+                                </ul>
+                            </li>
+                        </ul>
+                    </li>
+                </ul>
+            </div>
+        </div>
+    </div>
+
+    <h2>Mood</h2>
+
+    <p>Mood changes when there is a topic, as well as when there is WH-movement. <em>Irrealis</em> is the mood when there is a non-subject topic or WH-phrase in Comp. <em>Realis</em> is the mood when there is a subject topic or WH-phrase.</p>
+
+</body>
+</html>

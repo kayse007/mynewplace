@@ -3,225 +3,278 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Notes for My Paper</title>
+    <title>Math 1372: Polar Curves Lecture Notes</title>
+    
+    <script src="https://polyfill.io/v3/polyfill.min.js?features=es6"></script>
+    <script id="MathJax-script" async src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
+
     <style>
         body {
-            font-family: "Times New Roman", Times, serif;
-            max-width: 800px;
-            margin: 40px auto;
+            font-family: "Segoe UI", Tahoma, Geneva, Verdana, sans-serif;
             line-height: 1.6;
-            padding: 20px;
             color: #333;
+            max-width: 850px;
+            margin: 0 auto;
+            padding: 40px 20px;
+            background-color: #f9f9f9;
         }
-
         h1 {
-            font-size: 1.5em;
-            font-weight: bold;
-            margin-bottom: 1em;
+            color: #2c3e50;
+            text-align: center;
+            border-bottom: 2px solid #2c3e50;
+            padding-bottom: 10px;
+            margin-bottom: 30px;
         }
-
         h2 {
-            font-size: 1.2em;
+            background-color: #e8f4f8;
+            padding: 10px 15px;
+            border-left: 5px solid #3498db;
+            color: #2980b9;
+            margin-top: 40px;
+        }
+        h3 {
+            color: #16a085;
+            margin-top: 25px;
+            border-bottom: 1px solid #ddd;
+            padding-bottom: 5px;
+        }
+        .page-marker {
+            font-size: 0.75em;
+            color: #999;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            margin-top: 50px;
+            display: block;
+            text-align: right;
+        }
+        .problem-box {
+            background-color: #fff;
+            border: 1px solid #ddd;
+            padding: 20px;
+            border-radius: 5px;
+            margin: 15px 0;
+            box-shadow: 0 2px 4px rgba(0,0,0,0.05);
+        }
+        .step-list {
+            counter-reset: step-counter;
+            list-style: none;
+            padding: 0;
+        }
+        .step-list li {
+            position: relative;
+            padding-left: 40px;
+            margin-bottom: 15px;
+        }
+        .step-list li::before {
+            content: counter(step-counter);
+            counter-increment: step-counter;
+            position: absolute;
+            left: 0;
+            top: 0;
+            width: 30px;
+            height: 30px;
+            background-color: #3498db;
+            color: white;
+            text-align: center;
+            line-height: 30px;
+            border-radius: 50%;
             font-weight: bold;
-            margin-top: 2em;
         }
-
-        /* Styling for Linguistic Examples (enumsentence) */
-        .example-container {
-            display: flex;
-            margin-bottom: 20px;
-            align-items: baseline;
-        }
-
-        .example-number {
-            margin-right: 10px;
-            font-weight: normal;
-        }
-
-        .example-content {
-            flex-grow: 1;
-        }
-
-        /* Glossing Styles (shortex) */
-        .gloss-box {
-            display: flex;
-            flex-wrap: wrap;
-            gap: 10px; /* Space between words */
-            margin-bottom: 5px;
-        }
-
-        .gloss-unit {
-            display: flex;
-            flex-direction: column;
-        }
-
-        .gloss-source {
+        .note {
+            background-color: #fff8e1;
+            border-left: 4px solid #f1c40f;
+            padding: 10px 15px;
+            margin: 15px 0;
             font-style: italic;
         }
-
-        .gloss-meta {
-            font-variant: small-caps; /* For \sc */
-        }
-
-        .translation {
-            margin-top: 5px;
-        }
-
-        /* Helper classes for formatting */
-        .sc { font-variant: small-caps; }
-        .bf { font-weight: bold; }
-        .sub { vertical-align: sub; font-size: 0.8em; }
-
-        /* CSS Syntax Tree Implementation */
-        .tree ul {
-            padding-top: 20px; position: relative;
-            transition: all 0.5s;
-            display: flex;
-            justify-content: center;
-            padding-left: 0;
-        }
-
-        .tree li {
-            float: left; text-align: center;
-            list-style-type: none;
-            position: relative;
-            padding: 20px 5px 0 5px;
-            transition: all 0.5s;
-        }
-
-        /* Drawing the lines */
-        .tree li::before, .tree li::after {
-            content: '';
-            position: absolute; top: 0; right: 50%;
-            border-top: 1px solid #ccc;
-            width: 50%; height: 20px;
-        }
-        .tree li::after {
-            right: auto; left: 50%;
-            border-left: 1px solid #ccc;
-        }
-
-        /* Remove connectors from root */
-        .tree li:only-child::after, .tree li:only-child::before {
-            display: none;
-        }
-        .tree li:only-child { padding-top: 0;}
-
-        /* Remove space from top of single children */
-        .tree li:first-child::before, .tree li:last-child::after {
-            border: 0 none;
-        }
-        .tree li:last-child::before{
-            border-right: 1px solid #ccc;
-            border-radius: 0 5px 0 0;
-        }
-        .tree li:first-child::after{
-            border-radius: 5px 0 0 0;
-        }
-
-        /* The node styling */
-        .tree div.node {
-            border: 1px solid #ccc;
-            padding: 5px 10px;
-            text-decoration: none;
-            color: #666;
-            font-family: arial, verdana, tahoma;
-            font-size: 14px;
-            display: inline-block;
+        .formula-box {
+            background-color: #2c3e50;
+            color: #fff;
+            padding: 15px;
             border-radius: 5px;
-            background: white;
+            text-align: center;
+            margin: 20px 0;
+            font-size: 1.1em;
+        }
+        /* Style for where graphs/diagrams should go */
+        .visual-placeholder {
+            border: 2px dashed #bdc3c7;
+            background-color: #ecf0f1;
+            color: #7f8c8d;
+            padding: 30px;
+            text-align: center;
+            margin: 20px 0;
+            border-radius: 10px;
+        }
+        .visual-placeholder span {
+            display: block;
+            font-weight: bold;
+            margin-bottom: 5px;
         }
     </style>
 </head>
 <body>
 
-    <h1>Notes for My Paper</h1>
+    <header>
+        <h1>Math 1372: Lecture Outline</h1>
+        <p style="text-align: center; font-style: italic;">Topic: Polar Curves & Areas (Week 7)</p>
+    </header>
 
-    <p>Don't forget to include examples of topicalization.<br>
-    They look like this:</p>
-
-    <div class="example-container">
-        <div class="example-number">(1)</div>
-        <div class="example-content">
-            <div style="font-size: 0.9em; margin-bottom: 5px;">Topicalization from sentential subject:</div>
-            
-            <div class="gloss-box">
-                <div class="gloss-unit">
-                    <span class="gloss-source">a John<span class="sub">i</span></span>
-                    <span>&nbsp;</span> </div>
-                <div class="gloss-unit">
-                    <span class="gloss-source">[a</span>
-                    <span><span class="bf">R-</span>clear</span>
-                </div>
-                <div class="gloss-unit">
-                    <span class="gloss-source">kltukl</span>
-                    <span class="sc">comp</span>
-                </div>
-                <div class="gloss-unit">
-                    <span class="gloss-source">[el</span>
-                    <span><span class="bf">IR</span>.<span class="sc">3s</span>-love</span>
-                </div>
-                <div class="gloss-unit">
-                    <span class="gloss-source"><span class="bf">l-</span>oltoir</span>
-                    <span>P</span>
-                </div>
-                <div class="gloss-unit">
-                    <span class="gloss-source">er</span>
-                    <span>him</span>
-                </div>
-                <div class="gloss-unit">
-                    <span class="gloss-source">ngii<span class="sub">i</span></span>
-                    <span>&nbsp;</span>
-                </div>
-                <div class="gloss-unit">
-                    <span class="gloss-source">a Mary]]</span>
-                </div>
-            </div>
-
-            <div class="translation">
-                "John, (it's) clear that Mary loves (him)."
-            </div>
-        </div>
+    <span class="page-marker">Page 1</span>
+    <h2>Warm Up & Introduction</h2>
+    
+    <div class="problem-box">
+        <h3>Warm Up Problems</h3>
+        <ol>
+            <li>What values of \(\theta\) give the points on the curve \(r = \sin \theta - 1\) for \(0 \le \theta \le 2\pi\) which are in the third quadrant?</li>
+            <li>Given the polar coordinates \((\frac{3}{2}, \frac{\pi}{3})\), find the other polar coordinates of the point for \(\theta > 0\).</li>
+            <li>Given the polar coordinates \((\frac{3}{2}, \frac{5\pi}{3})\), find the other polar coordinates of the point for \(\theta > 0\).</li>
+        </ol>
     </div>
 
-    <h2>How to handle topicalization</h2>
+    <span class="page-marker">Page 2</span>
+    <h2>Finding the Intersection of Two Polar Curves</h2>
 
-    <p>I'll just assume a tree structure like (1).</p>
-
-    <div class="example-container">
-        <div class="example-number">(2)</div>
-        <div class="example-content">
-            <div style="font-size: 0.9em; margin-bottom: 10px;">Structure of A' Projections:</div>
-            
-            <div class="tree">
-                <ul>
-                    <li>
-                        <div class="node">CP</div>
-                        <ul>
-                            <li>
-                                <div class="node">Spec</div>
-                            </li>
-                            <li>
-                                <div class="node">C'</div>
-                                <ul>
-                                    <li>
-                                        <div class="node">C</div>
-                                    </li>
-                                    <li>
-                                        <div class="node">SAgrP</div>
-                                    </li>
-                                </ul>
-                            </li>
-                        </ul>
-                    </li>
-                </ul>
-            </div>
-        </div>
+    <div class="problem-box">
+        <strong>Example 1:</strong> Find all points of intersection of the curves \(r = 1 + \cos \theta\) and \(r = 3 \cos \theta\) on the interval \(0 \le \theta \le 2\pi\).
     </div>
 
-    <h2>Mood</h2>
+    <div class="visual-placeholder">
+        <span>[Insert Graph of Ex 1]</span>
+        Overlapping Cardioid (\(1+\cos\theta\)) and Circle (\(3\cos\theta\))
+    </div>
 
-    <p>Mood changes when there is a topic, as well as when there is WH-movement. <em>Irrealis</em> is the mood when there is a non-subject topic or WH-phrase in Comp. <em>Realis</em> is the mood when there is a subject topic or WH-phrase.</p>
+    <h3>Steps:</h3>
+    <ul class="step-list">
+        <li><strong>Graph the curves</strong> and count how many intersections there are.</li>
+        <li><strong>Set \(r = r\)</strong> using each equation and solve for \(\theta\) and \((r, \theta)\).</li>
+        <li><strong>Check the Origin:</strong> Do both curves go through the origin? Find the values of \(\theta\) that make \(r = 0\) for each curve.</li>
+    </ul>
+
+    <div class="note">
+        <strong>Recall from warm-up:</strong> \((\frac{3}{2}, \frac{\pi}{3})\) is equivalent to \((\frac{-3}{2}, \frac{4\pi}{3})\).<br>
+        Curves also intersect when one curve is at the origin and the other is also at the origin (even if at different \(\theta\) values).
+    </div>
+
+    <span class="page-marker">Pages 3 & 4</span>
+    <h2>Calculus of Polar Curves (Area)</h2>
+
+    <p>In Cartesian coordinates, we find area by breaking the region into rectangles. In Polar coordinates, we find the area between the curve and the pole (origin) by breaking the region into <strong>sectors</strong>.</p>
+
+    <div class="visual-placeholder">
+        <span>[Insert Diagram of Sector Slicing]</span>
+        Illustration of a polar region divided into small triangular sectors radiating from the origin.
+    </div>
+
+    <h3>Derivation</h3>
+    <ul>
+        <li>Area of a sector of a circle with radius \(r\) and angle \(\theta\) is a fraction of the whole circle.</li>
+        <li>Area of a single sector \(\approx \frac{1}{2}r^2 d\theta\).</li>
+    </ul>
+
+    <div class="formula-box">
+        <strong>Total Area Formula:</strong><br>
+        $$ A = \int_a^b \frac{1}{2} [f(\theta)]^2 d\theta $$
+    </div>
+
+    <span class="page-marker">Page 5</span>
+    <h2>Area Example: Cardioid</h2>
+
+    <div class="problem-box">
+        <strong>Example 2:</strong> Find the area in the first quadrant inside the cardioid \(r = \sin \theta - 1\).
+    </div>
+
+    <div class="visual-placeholder">
+        <span>[Insert Graph of Cardioid]</span>
+        Graph of \(r = \sin \theta - 1\). Note: The curve is mostly in the 3rd and 4th quadrants.
+    </div>
+
+    <div class="note">
+        <strong>Important:</strong> ALWAYS check the sign of \(r\).<br>
+        Between \(0\) and \(\pi/2\), \(\sin \theta\) is between 0 and 1, so \(r = \sin \theta - 1 \le 0\).<br>
+        Since \(r \le 0\), the curve is actually traced in the opposite quadrant (3rd quadrant) for these angles.
+    </div>
+
+    <p><strong>Useful Identities:</strong></p>
+    <ul>
+        <li>\(\sin^2 \theta = \frac{1}{2}(1 - \cos(2\theta))\)</li>
+        <li>\(\cos^2 \theta = \frac{1}{2}(1 + \cos(2\theta))\)</li>
+    </ul>
+
+    <span class="page-marker">Page 6</span>
+    <h2>Area Example: Loops</h2>
+
+    <div class="problem-box">
+        <strong>Example 3:</strong> Set up the integral that would give the area inside <em>one loop</em> of \(r = -2 \cos(7\theta)\).
+    </div>
+
+    <div class="visual-placeholder">
+        <span>[Insert Graph of Rose Curve]</span>
+        Rose curve with 7 petals/loops.
+    </div>
+
+    <p><strong>Caution:</strong> You cannot simply integrate from \(0\) to \(2\pi\) and divide by 7. This often gives twice the area because the graph might trace the loop multiple times. You must find the specific start and end \(\theta\) values where \(r=0\) for exactly one loop.</p>
+
+    <span class="page-marker">Page 7</span>
+    <h2>Strategy for Area Between Curves</h2>
+
+    <div class="problem-box">
+        <strong>Example 4:</strong> Set up integrals that give the indicated region.
+    </div>
+
+    <h3>General Strategy:</h3>
+    <ol>
+        <li><strong>Graph the curves</strong> and identify the indicated region.</li>
+        <li><strong>Check for symmetry</strong> (strongly encouraged!) to simplify the problem.</li>
+        <li><strong>Highlight the boundary</strong> of the region for each curve using different colors.</li>
+        <li>Draw lines from the highlighted portions to the origin (pole).</li>
+        <li>Express the desired area in terms of these regions (Sum? Difference? Overlap?).</li>
+        <li>Find the values of \(\theta\) that correspond to the desired regions (intersections \(r=r\) and origin \(r=0\)).</li>
+        <li>Set up and evaluate the integrals.</li>
+    </ol>
+
+    <span class="page-marker">Pages 8 & 9</span>
+    <h2>More Area Examples</h2>
+
+    <div class="problem-box">
+        <strong>Example 5:</strong> Set up the integral for the area inside \(r = 2 \sin \theta\) but outside the inner circle.
+    </div>
+
+    <div class="problem-box">
+        <strong>Example 6:</strong> Set up the integral for the area inside the inner loop of \(r = 6 \cos \theta - 3\).
+    </div>
+    
+    <div class="visual-placeholder">
+        <span>[Insert Limacon with Loop]</span>
+        Graph of \(r = 6 \cos \theta - 3\) showing a large outer loop and a small inner loop.
+    </div>
+
+    <ul>
+        <li>Find where the curve goes through the origin (\(r=0\)).</li>
+        <li>Using symmetry: \(A = 2 \times [\frac{1}{2} \int ...]\).</li>
+    </ul>
+
+    <span class="page-marker">Pages 10 - 12</span>
+    <h2>Harder Intersection Examples</h2>
+
+    <p><strong>Advanced Intersection Strategy:</strong> If there are points of intersection unaccounted for by setting \(r_1 = r_2\), remember that \((r, \theta)\) and \((-r, \theta + \pi)\) indicate the same physical point.</p>
+    
+    <div class="note">
+        <strong>Strategy:</strong> Replace one equation \(r = f(\theta)\) with \(-r = f(\theta + \pi)\) and solve again.
+    </div>
+
+    <div class="problem-box">
+        <strong>Example 7:</strong> Find points of intersection for \(r = 4 \sin \theta\) and \(r = 2\).
+    </div>
+
+    <div class="problem-box">
+        <strong>Example 8:</strong> Find points of intersection for \(r = 4 \sin(2\theta)\) and \(r = 2\).
+    </div>
+
+    <div class="problem-box">
+        <strong>Example 9:</strong> Find points of intersection for \(r = \cos \theta - 1\) and \(r = \sin \theta + 1\).<br>
+        <em>(Don't forget to check the origin!)</em>
+    </div>
 
 </body>
 </html>

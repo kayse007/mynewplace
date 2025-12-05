@@ -1,0 +1,130 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Math 1372: Polar Curves Lecture Notes</title>
+    
+    <script src="https://polyfill.io/v3/polyfill.min.js?features=es6"></script>
+    <script id="MathJax-script" async src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
+
+    <style>
+        body {
+            font-family: "Segoe UI", Tahoma, Geneva, Verdana, sans-serif;
+            line-height: 1.6;
+            color: #333;
+            max-width: 850px;
+            margin: 0 auto;
+            padding: 40px 20px;
+            background-color: #f9f9f9;
+        }
+        h1 {
+            color: #2c3e50;
+            text-align: center;
+            border-bottom: 2px solid #2c3e50;
+            padding-bottom: 10px;
+            margin-bottom: 30px;
+        }
+        h2 {
+            background-color: #e8f4f8;
+            padding: 10px 15px;
+            border-left: 5px solid #3498db;
+            color: #2980b9;
+            margin-top: 40px;
+        }
+        h3 {
+            color: #16a085;
+            margin-top: 25px;
+            border-bottom: 1px solid #ddd;
+            padding-bottom: 5px;
+        }
+        .page-marker {
+            font-size: 0.75em;
+            color: #999;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            margin-top: 50px;
+            display: block;
+            text-align: right;
+        }
+        .problem-box {
+            background-color: #fff;
+            border: 1px solid #ddd;
+            padding: 20px;
+            border-radius: 5px;
+            margin: 15px 0;
+            box-shadow: 0 2px 4px rgba(0,0,0,0.05);
+        }
+        .step-list {
+            counter-reset: step-counter;
+            list-style: none;
+            padding: 0;
+        }
+        .step-list li {
+            position: relative;
+            padding-left: 40px;
+            margin-bottom: 15px;
+        }
+        .step-list li::before {
+            content: counter(step-counter);
+            counter-increment: step-counter;
+            position: absolute;
+            left: 0;
+            top: 0;
+            width: 30px;
+            height: 30px;
+            background-color: #3498db;
+            color: white;
+            text-align: center;
+            line-height: 30px;
+            border-radius: 50%;
+            font-weight: bold;
+        }
+        .note {
+            background-color: #fff8e1;
+            border-left: 4px solid #f1c40f;
+            padding: 10px 15px;
+            margin: 15px 0;
+            font-style: italic;
+        }
+        .formula-box {
+            background-color: #2c3e50;
+            color: #fff;
+            padding: 15px;
+            border-radius: 5px;
+            text-align: center;
+            margin: 20px 0;
+            font-size: 1.1em;
+        }
+        /* Style for where graphs/diagrams should go */
+        .visual-placeholder {
+            border: 2px dashed #bdc3c7;
+            background-color: #ecf0f1;
+            color: #7f8c8d;
+            padding: 30px;
+            text-align: center;
+            margin: 20px 0;
+            border-radius: 10px;
+        }
+        .visual-placeholder span {
+            display: block;
+            font-weight: bold;
+            margin-bottom: 5px;
+        }
+    </style>
+</head>
+<body>
+
+    <header>
+        <h1>Math 1372: Lecture Outline</h1>
+        <p style="text-align: center; font-style: italic;">Topic: Polar Curves & Areas (Week 7)</p>
+    </header>
+
+    <span class="page-marker">Page 1</span>
+    <h2>Warm Up & Introduction</h2>
+    
+    <div class="problem-box">
+        <h3>Warm Up Problems</h3>
+        <ol>
+            <li>What values of \(\theta\) give the points on the curve \(r = \sin \theta - 1\) for \(0 \le \theta \le 2\pi\) which are in the third quadrant?</li>
+            <li>Given the polar coordinates \((\frac{3}{2}, \frac{\pi}{3})\), find the other polar coordinates
